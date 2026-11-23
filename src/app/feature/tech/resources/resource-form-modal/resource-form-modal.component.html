@@ -1,0 +1,56 @@
+<div class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto">
+  <div class="fixed inset-0 bg-slate-900 bg-opacity-75" (click)="cancelled.emit()"></div>
+  <div class="relative bg-white rounded-lg shadow-xl sm:max-w-2xl w-full mx-4">
+    <div class="px-6 py-4 border-b border-slate-200 flex justify-between items-center bg-slate-50 rounded-t-lg">
+      <h3 class="text-lg font-medium text-slate-900">Registrar Recurso de TI (HU-04)</h3>
+      <button (click)="cancelled.emit()" class="text-slate-400 hover:text-slate-500">
+        <i class="ph ph-x text-xl"></i>
+      </button>
+    </div>
+    <form (ngSubmit)="submit()" #f="ngForm" class="p-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-slate-700">Nombre del Recurso</label>
+          <input [(ngModel)]="model.name" name="name" required
+                 placeholder="Ej: Router Core Principal"
+                 class="mt-1 block w-full border border-slate-300 rounded-md py-2 px-3 sm:text-sm">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Cliente Asignado</label>
+          <select [(ngModel)]="model.clientName" name="clientName"
+                  class="mt-1 block w-full border border-slate-300 rounded-md py-2 px-3 sm:text-sm">
+            <option>Cliente A Corp</option>
+            <option>Empresa B S.A.</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Tipo</label>
+          <select [(ngModel)]="model.type" name="type"
+                  class="mt-1 block w-full border border-slate-300 rounded-md py-2 px-3 sm:text-sm">
+            <option value="Red">Red</option>
+            <option value="Sistemas">Sistemas</option>
+            <option value="Correo">Correo</option>
+            <option value="Cámaras">Cámaras</option>
+            <option value="Impresoras">Impresoras</option>
+            <option value="Carpetas compartidas">Carpetas compartidas</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Criticidad</label>
+          <select [(ngModel)]="model.crit" name="crit"
+                  class="mt-1 block w-full border border-slate-300 rounded-md py-2 px-3 sm:text-sm">
+            <option value="Alta">Alta</option>
+            <option value="Media">Media</option>
+            <option value="Baja">Baja</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-3">
+        <button type="button" (click)="cancelled.emit()"
+                class="px-4 py-2 border border-slate-300 text-sm font-medium rounded-md text-slate-700 bg-white hover:bg-slate-50">Cancelar</button>
+        <button type="submit" [disabled]="!f.valid"
+                class="px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-brand-primary hover:bg-brand-accent disabled:opacity-50">Guardar Recurso</button>
+      </div>
+    </form>
+  </div>
+</div>

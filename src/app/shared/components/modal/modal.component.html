@@ -1,0 +1,20 @@
+<div class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto">
+  <div class="fixed inset-0 bg-slate-900 bg-opacity-75 transition-opacity" (click)="onBackdropClick()"></div>
+
+  <div class="relative bg-white rounded-lg shadow-xl transform transition-all w-full mx-4 fade-in"
+       [class]="sizeClass()">
+
+    <div class="px-6 py-4 border-b border-slate-200 flex justify-between items-center bg-slate-50 rounded-t-lg">
+      <h3 class="text-lg font-medium text-slate-900">{{ title() }}</h3>
+      @if (closable()) {
+        <button (click)="onCloseClick()" class="text-slate-400 hover:text-slate-500">
+          <i class="ph ph-x text-xl"></i>
+        </button>
+      }
+    </div>
+
+    <div class="p-6">
+      <ng-content />
+    </div>
+  </div>
+</div>

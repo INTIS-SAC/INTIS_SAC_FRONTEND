@@ -1,0 +1,14 @@
+<div class="bg-slate-900 rounded-lg p-4 shadow-inner border border-slate-700">
+  <h4 class="text-slate-300 text-sm font-semibold mb-2 flex items-center gap-2">
+    <i class="ph ph-terminal-window"></i> Bitácora de Auditoría (Sistema)
+  </h4>
+  <div class="font-mono text-xs space-y-1 h-32 overflow-y-auto pr-2" #scrollContainer>
+    @for (e of audit.entries(); track e.id) {
+      <div [class]="e.severity === 'warning' ? 'text-yellow-400'
+                    : e.severity === 'critical' ? 'text-red-400'
+                    : 'text-green-400'">
+        [{{ e.time }}] &gt; {{ e.message }}
+      </div>
+    }
+  </div>
+</div>
