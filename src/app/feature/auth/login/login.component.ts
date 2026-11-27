@@ -7,33 +7,39 @@ import { AuthService } from '../../../core/services/auth.service';
   selector: 'app-login',
   imports: [FormsModule],
   templateUrl: './login.component.html',
-  styleUrl: './login.component.scss'
+  styleUrl: './login.component.scss',
 })
 export class LoginComponent {
   private auth = inject(AuthService);
   private router = inject(Router);
 
-  user = '';
+  email = '';
   pass = '';
   loading = signal(false);
   error = signal(false);
 
   onSubmit() {
-    if (this.user.length < 3) {
+    // Validación mínima: email con @
+    if (!this.email.includes('@') || this.pass.length < 6) {
       this.error.set(true);
       return;
     }
+
     this.loading.set(true);
-    this.auth.login(this.user, this.pass).subscribe({
+    this.error.set(false);
+
+    this.auth.login(this.email, this.pass).subscribe({
       next: () => {
         this.loading.set(false);
+        // admin → /users ; tech/auditor/solicitante → /resources
         const home = this.auth.role() === 'admin' ? '/users' : '/resources';
         this.router.navigate([home]);
       },
-      error: () => {
+      error: (err) => {
+        console.error('Login error:', err);
         this.loading.set(false);
         this.error.set(true);
-      }
+      },
     });
   }
 }

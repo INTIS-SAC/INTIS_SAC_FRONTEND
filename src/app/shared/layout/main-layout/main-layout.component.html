@@ -3,7 +3,7 @@
     <div class="h-16 flex items-center px-6 bg-slate-900 border-b border-slate-800">
       <div class="flex items-center gap-2">
         <i class="ph ph-shield-check text-brand-primary text-xl"></i>
-        <span class="text-lg font-bold tracking-wider">INTIS SAC</span>
+        <span class="text-lg font-bold tracking-wider">INTIS CORP</span>
       </div>
     </div>
 
@@ -17,25 +17,30 @@
     <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
       @if (auth.role() === 'admin') {
         <p class="px-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 mt-4">Administración</p>
-        <a routerLink="/users" routerLinkActive="bg-brand-primary text-white" class="nav-link flex items-center px-3 py-2 text-sm font-medium rounded-md text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <a routerLink="/users" routerLinkActive="bg-brand-primary text-white"
+           class="nav-link flex items-center px-3 py-2 text-sm font-medium rounded-md text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
           <i class="ph ph-users mr-3 text-lg"></i> Gestión de Usuarios
         </a>
-        <a routerLink="/clients" routerLinkActive="bg-brand-primary text-white" class="nav-link flex items-center px-3 py-2 text-sm font-medium rounded-md text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <a routerLink="/clients" routerLinkActive="bg-brand-primary text-white"
+           class="nav-link flex items-center px-3 py-2 text-sm font-medium rounded-md text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
           <i class="ph ph-buildings mr-3 text-lg"></i> Clientes y Áreas
         </a>
       } @else {
         <p class="px-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 mt-4">Soporte Técnico</p>
-        <a routerLink="/resources" routerLinkActive="bg-brand-primary text-white" class="nav-link flex items-center px-3 py-2 text-sm font-medium rounded-md text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <a routerLink="/resources" routerLinkActive="bg-brand-primary text-white"
+           class="nav-link flex items-center px-3 py-2 text-sm font-medium rounded-md text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
           <i class="ph ph-desktop-tower mr-3 text-lg"></i> Recursos TI
         </a>
-        <a routerLink="/credentials" routerLinkActive="bg-brand-primary text-white" class="nav-link flex items-center px-3 py-2 text-sm font-medium rounded-md text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <a routerLink="/credentials" routerLinkActive="bg-brand-primary text-white"
+           class="nav-link flex items-center px-3 py-2 text-sm font-medium rounded-md text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
           <i class="ph ph-key mr-3 text-lg"></i> Bóveda de Credenciales
         </a>
       }
     </nav>
 
     <div class="p-4 bg-slate-900 border-t border-slate-800">
-      <button (click)="logout()" class="flex items-center w-full px-3 py-2 text-sm font-medium rounded-md text-slate-300 hover:bg-red-500 hover:text-white transition-colors">
+      <button (click)="logout()"
+              class="flex items-center w-full px-3 py-2 text-sm font-medium rounded-md text-slate-300 hover:bg-red-500 hover:text-white transition-colors">
         <i class="ph ph-sign-out mr-3 text-lg"></i> Cerrar Sesión
       </button>
     </div>
@@ -43,20 +48,9 @@
 
   <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
     <header class="bg-white shadow-sm h-16 flex items-center justify-between px-8 z-10">
-      <h2 class="text-xl font-semibold text-slate-800">INTIS SAC</h2>
+      <h2 class="text-xl font-semibold text-slate-800">INTIS CORP</h2>
 
       <div class="flex items-center gap-6">
-        <div class="flex items-center gap-2">
-          <label class="text-sm font-medium text-slate-500">Simular Rol:</label>
-          <select [value]="auth.role()" (change)="onRoleChange($event)"
-                  class="block w-40 pl-3 pr-10 py-1.5 text-sm border-slate-300 focus:outline-none focus:ring-brand-primary focus:border-brand-primary rounded-md bg-slate-50 border">
-            <option value="admin">Administrador TI</option>
-            <option value="tech">Técnico Soporte</option>
-          </select>
-        </div>
-
-        <div class="h-8 w-px bg-slate-200"></div>
-
         <div class="flex items-center gap-3">
           <div class="w-8 h-8 rounded-full bg-brand-light text-brand-primary flex items-center justify-center font-bold">
             <i class="ph ph-user"></i>

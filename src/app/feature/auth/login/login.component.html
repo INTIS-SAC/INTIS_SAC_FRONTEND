@@ -5,43 +5,62 @@
         <div class="w-12 h-12 rounded-full border-4 border-brand-primary flex items-center justify-center bg-brand-light text-brand-primary">
           <i class="ph ph-shield-check text-2xl font-bold"></i>
         </div>
-        <h1 class="text-3xl font-extrabold text-brand-dark tracking-tight">INTIS <span class="text-brand-primary">SAC</span></h1>
+        <h1 class="text-3xl font-extrabold text-brand-dark tracking-tight">INTIS <span class="text-brand-primary">CORP</span></h1>
       </div>
       <p class="text-sm text-slate-500 text-center">Sistema de Gestión y Seguridad TI</p>
     </div>
 
     <form (ngSubmit)="onSubmit()" class="space-y-5">
       <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Usuario</label>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Correo electrónico</label>
         <div class="relative">
           <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-            <i class="ph ph-user"></i>
+            <i class="ph ph-envelope-simple"></i>
           </div>
-          <input type="text" [(ngModel)]="user" name="user" required
-                 class="block w-full pl-10 pr-3 py-2 border border-slate-300 rounded-lg focus:ring-brand-primary focus:border-brand-primary sm:text-sm"
-                 placeholder="admin / tecnico">
+          <input
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            required
+            autocomplete="email"
+            class="block w-full pl-10 pr-3 py-2 border border-slate-300 rounded-lg focus:ring-brand-primary focus:border-brand-primary sm:text-sm"
+            placeholder="admin@intis.com">
         </div>
       </div>
+
       <div>
         <label class="block text-sm font-medium text-slate-700 mb-1">Contraseña</label>
         <div class="relative">
           <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
             <i class="ph ph-lock-key"></i>
           </div>
-          <input type="password" [(ngModel)]="pass" name="pass" required
-                 class="block w-full pl-10 pr-3 py-2 border border-slate-300 rounded-lg focus:ring-brand-primary focus:border-brand-primary sm:text-sm"
-                 placeholder="••••••••">
+          <input
+            type="password"
+            [(ngModel)]="pass"
+            name="pass"
+            required
+            autocomplete="current-password"
+            class="block w-full pl-10 pr-3 py-2 border border-slate-300 rounded-lg focus:ring-brand-primary focus:border-brand-primary sm:text-sm"
+            placeholder="••••••••">
         </div>
       </div>
 
       @if (error()) {
-        <div class="text-red-500 text-xs">Credenciales inválidas. Intente nuevamente.</div>
+        <div class="text-red-500 text-xs">
+          Credenciales inválidas. Verifique su correo y contraseña.
+        </div>
       }
 
-      <button type="submit" [disabled]="loading()"
-              class="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-brand-primary hover:bg-brand-accent focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-primary transition-colors disabled:opacity-50">
+      <button
+        type="submit"
+        [disabled]="loading()"
+        class="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-brand-primary hover:bg-brand-accent focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-primary transition-colors disabled:opacity-50">
         {{ loading() ? 'Validando...' : 'Iniciar Sesión' }}
       </button>
     </form>
+
+    <p class="mt-6 text-center text-xs text-slate-400">
+      Base de datos: <span class="font-mono">intis_corp</span>
+    </p>
   </div>
 </div>

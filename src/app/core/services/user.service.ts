@@ -1,24 +1,53 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { User } from '../models/user.model';
-import { environment } from '../../../environments/environment';
+import { Observable, tap } from 'rxjs';
+import { environment } from '../../../../src/environments/environment';
+import { User, CreateUserDto } from '../models/user.model';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
-  private _users = signal<User[]>([
-    { id: 1, name: 'Carlos Mendoza', email: 'cmendoza@intis.com', area: 'TI', cargo: 'Admin Redes', role: 'Administrador', date: '2022-01-10', active: true },
-    { id: 2, name: 'Ana Silva', email: 'asilva@intis.com', area: 'Soporte', cargo: 'Técnico L2', role: 'Técnico', date: '2023-05-15', active: true },
-    { id: 3, name: 'Luis Rivas', email: 'lrivas@clientea.com', area: 'Operaciones', cargo: 'Gerente', role: 'Solicitante', date: '2021-11-20', active: true }
-  ]);
-  readonly users = this._users.asReadonly();
+  private http = inject(HttpClient);
 
-  constructor(private http: HttpClient) {}
+  readonly users = signal<User[]>([]);
+  readonly loading = signal(false);
 
-  // MOCK – reemplazar con GET
-  // list(): Observable<User[]> { return this.http.get<User[]>(`${environment.apiUrl}/users`); }
+  load(): void {
+    this.loading.set(true);
+    this.http.get<User[]>(`${environment.apiUrl}/users`).subscribe({
+      next: (data) => {
+        this.users.set(data);
+        this.loading.set(false);
+      },
+      error: (err) => {
+        console.error('Error cargando usuarios', err);
+        this.loading.set(false);
+      },
+    });
+  }
 
-  add(user: Omit<User, 'id' | 'active'>): void {
-    const id = Math.max(...this._users().map(u => u.id), 0) + 1;
-    this._users.update(list => [...list, { ...user, id, active: true }]);
+  add(dto: CreateUserDto): Observable<User> {
+    return this.http
+      .post<User>(`${environment.apiUrl}/users`, dto)
+      .pipe(tap(u => this.users.update(list => [...list, u])));
+  }
+
+  update(id: number, dto: Partial<CreateUserDto>): Observable<User> {
+    return this.http
+      .put<User>(`${environment.apiUrl}/users/${id}`, dto)
+      .pipe(
+        tap(u =>
+          this.users.update(list => list.map(x => (x.id === id ? u : x)))
+        )
+      );
+  }
+
+  remove(id: number): Observable<void> {
+    return this.http
+      .delete<void>(`${environment.apiUrl}/users/${id}`)
+      .pipe(
+        tap(() =>
+          this.users.update(list => list.filter(x => x.id !== id))
+        )
+      );
   }
 }

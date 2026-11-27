@@ -1,20 +1,31 @@
 import { Injectable, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, tap, of, delay } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 import { environment } from '../../../../src/environments/environment';
 
-export type AppRole = 'admin' | 'tech';
+export type AppRole = 'admin' | 'tech' | 'auditor' | 'solicitante';
+
+interface BackendUser {
+  id: number;
+  name: string;
+  email: string;
+  role: AppRole;
+  clientName?: string;
+  area?: string;
+}
 
 interface LoginResponse {
-  token: string;
-  user: { id: number; name: string; role: AppRole };
+  access_token: string;
+  user: BackendUser;
 }
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private _token = signal<string | null>(localStorage.getItem('intis_token'));
-  private _role = signal<AppRole>((localStorage.getItem('intis_role') as AppRole) || 'admin');
-  private _userName = signal<string>(localStorage.getItem('intis_user') || 'Admin User');
+  private _role = signal<AppRole | null>(
+    (localStorage.getItem('intis_role') as AppRole | null) ?? null
+  );
+  private _userName = signal<string>(localStorage.getItem('intis_user') ?? '');
 
   readonly isAuthenticated = computed(() => !!this._token());
   readonly role = this._role.asReadonly();
@@ -23,26 +34,26 @@ export class AuthService {
 
   constructor(private http: HttpClient) {}
 
-  // MOCK – reemplazar con this.http.post<LoginResponse>(`${environment.apiUrl}/auth/login`, {user, pass})
-  login(user: string, pass: string): Observable<LoginResponse> {
-    const mockRole: AppRole = user.toLowerCase().includes('tec') ? 'tech' : 'admin';
-    const mock: LoginResponse = {
-      token: 'mock-jwt-' + Date.now(),
-      user: { id: 1, name: user, role: mockRole }
-    };
-    return of(mock).pipe(
-      delay(500),
-      tap(res => {
-        this._token.set(res.token);
-        this._role.set(res.user.role);
-        this._userName.set(res.user.name);
-        localStorage.setItem('intis_token', res.token);
-        localStorage.setItem('intis_role', res.user.role);
-        localStorage.setItem('intis_user', res.user.name);
-      })
-    );
+  checkAuth(): boolean {
+    return !!this._token();
   }
 
+  login(email: string, password: string): Observable<LoginResponse> {
+    return this.http
+      .post<LoginResponse>(`${environment.apiUrl}/auth/login`, { email, password })
+      .pipe(
+        tap(res => {
+          this._token.set(res.access_token);
+          this._role.set(res.user.role);
+          this._userName.set(res.user.name);
+          localStorage.setItem('intis_token', res.access_token);
+          localStorage.setItem('intis_role', res.user.role);
+          localStorage.setItem('intis_user', res.user.name);
+        })
+      );
+  }
+
+  /** Solo para dev/demo */
   setRole(role: AppRole): void {
     this._role.set(role);
     localStorage.setItem('intis_role', role);
@@ -50,6 +61,8 @@ export class AuthService {
 
   logout(): void {
     this._token.set(null);
+    this._role.set(null);
+    this._userName.set('');
     localStorage.removeItem('intis_token');
     localStorage.removeItem('intis_role');
     localStorage.removeItem('intis_user');

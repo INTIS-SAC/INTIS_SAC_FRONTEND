@@ -1,11 +1,18 @@
 import { inject } from '@angular/core';
-import { CanActivateFn, Router, ActivatedRouteSnapshot } from '@angular/router';
-import { AuthService, AppRole } from '../services/auth.service';
+import { CanActivateFn, Router } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 
-export const roleGuard: CanActivateFn = (route: ActivatedRouteSnapshot) => {
+export const roleGuard: CanActivateFn = (route) => {
   const auth = inject(AuthService);
   const router = inject(Router);
-  const allowed = (route.data['roles'] as AppRole[]) || [];
-  if (allowed.includes(auth.role())) return true;
-  return router.createUrlTree(['/']);
+
+  if (!auth.checkAuth()) return router.createUrlTree(['/login']);
+
+  const allowed = (route.data?.['roles'] as string[] | undefined) ?? [];
+  if (allowed.length === 0) return true;
+
+  const current = auth.role();
+  return current && allowed.includes(current)
+    ? true
+    : router.createUrlTree(['/login']);
 };
