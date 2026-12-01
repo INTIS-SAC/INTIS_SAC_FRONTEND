@@ -6,7 +6,7 @@ import { authInterceptor } from './core/interceptors/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideZonelessChangeDetection(), // ✅ Zoneless explícito (Angular 21+)
+    provideZonelessChangeDetection(), 
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withInterceptors([authInterceptor]))
   ]
