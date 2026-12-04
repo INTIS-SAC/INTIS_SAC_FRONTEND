@@ -1,15 +1,15 @@
+// src/app/core/services/auth.service.ts
 import { Injectable, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
-import { environment } from '../../../../src/environments/environment';
-
-export type AppRole = 'admin' | 'tech' | 'auditor' | 'solicitante';
+import { environment } from '../../../environments/environment'; // ✅ ruta corregida
+import { UserRole } from '../models/user.model';
 
 interface BackendUser {
   id: number;
   name: string;
   email: string;
-  role: AppRole;
+  role: UserRole;
   clientName?: string;
   area?: string;
 }
@@ -22,8 +22,8 @@ interface LoginResponse {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private _token = signal<string | null>(localStorage.getItem('intis_token'));
-  private _role = signal<AppRole | null>(
-    (localStorage.getItem('intis_role') as AppRole | null) ?? null
+  private _role = signal<UserRole | null>(
+    (localStorage.getItem('intis_role') as UserRole | null) ?? null
   );
   private _userName = signal<string>(localStorage.getItem('intis_user') ?? '');
 
@@ -51,12 +51,6 @@ export class AuthService {
           localStorage.setItem('intis_user', res.user.name);
         })
       );
-  }
-
-  /** Solo para dev/demo */
-  setRole(role: AppRole): void {
-    this._role.set(role);
-    localStorage.setItem('intis_role', role);
   }
 
   logout(): void {

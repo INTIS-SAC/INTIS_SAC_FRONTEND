@@ -1,3 +1,4 @@
+// src/app/core/models/user.model.ts
 export type UserRole = 'Administrador' | 'Técnico' | 'Auditor' | 'Solicitante';
 
 export interface User {

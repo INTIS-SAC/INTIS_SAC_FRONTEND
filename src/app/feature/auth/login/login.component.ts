@@ -19,7 +19,6 @@ export class LoginComponent {
   error = signal(false);
 
   onSubmit() {
-    // Validación mínima: email con @
     if (!this.email.includes('@') || this.pass.length < 6) {
       this.error.set(true);
       return;
@@ -31,8 +30,8 @@ export class LoginComponent {
     this.auth.login(this.email, this.pass).subscribe({
       next: () => {
         this.loading.set(false);
-        // admin → /users ; tech/auditor/solicitante → /resources
-        const home = this.auth.role() === 'admin' ? '/users' : '/resources';
+        // Administrador → /users ; Técnico/Auditor/Solicitante → /resources
+        const home = this.auth.role() === 'Administrador' ? '/users' : '/resources';
         this.router.navigate([home]);
       },
       error: (err) => {

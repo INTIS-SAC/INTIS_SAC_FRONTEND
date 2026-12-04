@@ -20,28 +20,28 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./feature/admin/users/users.component').then(m => m.UsersComponent),
         canActivate: [roleGuard],
-        data: { roles: ['admin'] }
+        data: { roles: ['Administrador'] }
       },
       {
         path: 'clients',
         loadComponent: () =>
           import('./feature/admin/clients/clients.component').then(m => m.ClientsComponent),
         canActivate: [roleGuard],
-        data: { roles: ['admin'] }
+        data: { roles: ['Administrador'] }
       },
       {
         path: 'resources',
         loadComponent: () =>
           import('./feature/tech/resources/resources.component').then(m => m.ResourcesComponent),
         canActivate: [roleGuard],
-        data: { roles: ['tech', 'admin'] }
+        data: { roles: ['Administrador', 'Técnico'] }
       },
       {
         path: 'credentials',
         loadComponent: () =>
           import('./feature/tech/credentials/credentials.component').then(m => m.CredentialsComponent),
         canActivate: [roleGuard],
-        data: { roles: ['tech', 'admin'] }
+        data: { roles: ['Administrador', 'Técnico'] }
       }
     ]
   },

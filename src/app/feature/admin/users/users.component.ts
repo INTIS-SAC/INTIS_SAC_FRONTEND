@@ -17,8 +17,13 @@ export class UsersComponent implements OnInit {
     this.userService.load();
   }
 
-  openModal() { this.showModal.set(true); }
-  closeModal() { this.showModal.set(false); }
+  openModal() {
+    this.showModal.set(true);
+  }
+
+  closeModal() {
+    this.showModal.set(false);
+  }
 
   onSaved(dto: CreateUserDto) {
     this.userService.add(dto).subscribe({

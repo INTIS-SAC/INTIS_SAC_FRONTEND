@@ -10,12 +10,12 @@
     <div class="p-4 border-b border-slate-800">
       <div class="text-xs text-slate-400 uppercase font-semibold tracking-wider mb-1">Rol Activo</div>
       <div class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-brand-primary text-white">
-        {{ auth.role() === 'admin' ? 'Administrador TI' : 'Técnico Soporte' }}
+        {{ auth.role() ?? 'Sin rol' }}
       </div>
     </div>
 
     <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
-      @if (auth.role() === 'admin') {
+      @if (auth.role() === 'Administrador') {
         <p class="px-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 mt-4">Administración</p>
         <a routerLink="/users" routerLinkActive="bg-brand-primary text-white"
            class="nav-link flex items-center px-3 py-2 text-sm font-medium rounded-md text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
@@ -25,7 +25,9 @@
            class="nav-link flex items-center px-3 py-2 text-sm font-medium rounded-md text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
           <i class="ph ph-buildings mr-3 text-lg"></i> Clientes y Áreas
         </a>
-      } @else {
+      }
+
+      @if (auth.role() === 'Administrador' || auth.role() === 'Técnico') {
         <p class="px-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 mt-4">Soporte Técnico</p>
         <a routerLink="/resources" routerLinkActive="bg-brand-primary text-white"
            class="nav-link flex items-center px-3 py-2 text-sm font-medium rounded-md text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
@@ -34,6 +36,14 @@
         <a routerLink="/credentials" routerLinkActive="bg-brand-primary text-white"
            class="nav-link flex items-center px-3 py-2 text-sm font-medium rounded-md text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
           <i class="ph ph-key mr-3 text-lg"></i> Bóveda de Credenciales
+        </a>
+      }
+
+      @if (auth.role() === 'Auditor') {
+        <p class="px-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 mt-4">Auditoría</p>
+        <a routerLink="/audit" routerLinkActive="bg-brand-primary text-white"
+           class="nav-link flex items-center px-3 py-2 text-sm font-medium rounded-md text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+          <i class="ph ph-clipboard-text mr-3 text-lg"></i> Bitácora de Auditoría
         </a>
       }
     </nav>
