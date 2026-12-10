@@ -1,8 +1,8 @@
 {
-  "name": "intis-sac-frontend",
+  "name": "intis-corp",
   "compatibility_date": "2025-04-01",
   "assets": {
-    "directory": "./dist/intis-sac/browser",
+    "directory": "./dist/INTIS-SAC",
     "not_found_handling": "single-page-application"
   }
 }
