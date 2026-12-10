@@ -1,0 +1,70 @@
+{
+  "hash": "7489e56f",
+  "configHash": "6d363eef",
+  "lockfileHash": "2567793b",
+  "browserHash": "eeef2b3b",
+  "optimized": {
+    "@angular/common/http": {
+      "src": "../../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
+      "file": "@angular_common_http.js",
+      "fileHash": "436a36a8",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "5dcf3cb9",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "b6719152",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "7d6bada6",
+      "needsInterop": false
+    },
+    "@angular/router": {
+      "src": "../../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
+      "file": "@angular_router.js",
+      "fileHash": "33a5d592",
+      "needsInterop": false
+    },
+    "rxjs": {
+      "src": "../../../../../../../node_modules/rxjs/dist/esm5/index.js",
+      "file": "rxjs.js",
+      "fileHash": "455e60e7",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "_platform_location-chunk-Cn3yf4Wz": {
+      "file": "_platform_location-chunk-Cn3yf4Wz.js",
+      "isDynamicEntry": false
+    },
+    "common-BO-kbckv": {
+      "file": "common-BO-kbckv.js",
+      "isDynamicEntry": false
+    },
+    "core-BZDpyN8I": {
+      "file": "core-BZDpyN8I.js",
+      "isDynamicEntry": false
+    },
+    "esm5-Doa4YBQt": {
+      "file": "esm5-Doa4YBQt.js",
+      "isDynamicEntry": false
+    },
+    "http-BZEQW0cs": {
+      "file": "http-BZEQW0cs.js",
+      "isDynamicEntry": false
+    },
+    "platform-browser-CqHoExTv": {
+      "file": "platform-browser-CqHoExTv.js",
+      "isDynamicEntry": false
+    }
+  }
+}
