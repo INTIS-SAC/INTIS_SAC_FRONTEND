@@ -1,6 +1,6 @@
 {
   "name": "intis-corp",
-  "compatibility_date": "2025-04-01",
+  "compatibility_date": "2026-12-10",
   "assets": {
     "directory": "./dist/INTIS-SAC",
     "not_found_handling": "single-page-application"
