@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://api.intis-sac.com/api'
+  apiUrl: 'https://intis-sac-backend.onrender.com'
 };
