@@ -7,7 +7,7 @@ export const routes: Routes = [
   {
     path: 'login',
     loadComponent: () =>
-      import('./feature/auth/login/login.component').then(m => m.LoginComponent)
+      import('./feature/auth/login/login.component').then(m => m.LoginComponent),
   },
   {
     path: '',
@@ -15,35 +15,42 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       { path: '', redirectTo: 'users', pathMatch: 'full' },
+
+      // ─── ADMIN ───
       {
         path: 'users',
         loadComponent: () =>
           import('./feature/admin/users/users.component').then(m => m.UsersComponent),
         canActivate: [roleGuard],
-        data: { roles: ['Administrador'] }
+        data: { roles: ['Administrador'] },
       },
       {
         path: 'clients',
         loadComponent: () =>
           import('./feature/admin/clients/clients.component').then(m => m.ClientsComponent),
         canActivate: [roleGuard],
-        data: { roles: ['Administrador'] }
+        data: { roles: ['Administrador'] },
       },
+
+      // ─── TÉCNICO + ADMIN + AUDITOR + SOLICITANTE ───
       {
         path: 'resources',
         loadComponent: () =>
           import('./feature/tech/resources/resources.component').then(m => m.ResourcesComponent),
         canActivate: [roleGuard],
-        data: { roles: ['Administrador', 'Técnico'] }
+        // ✅ FIX: Auditor y Solicitante incluidos
+        data: { roles: ['Administrador', 'Técnico', 'Auditor', 'Solicitante'] },
       },
+
+      // ─── TÉCNICO + ADMIN ───
       {
         path: 'credentials',
         loadComponent: () =>
           import('./feature/tech/credentials/credentials.component').then(m => m.CredentialsComponent),
         canActivate: [roleGuard],
-        data: { roles: ['Administrador', 'Técnico'] }
-      }
-    ]
+        data: { roles: ['Administrador', 'Técnico'] },
+      },
+    ],
   },
-  { path: '**', redirectTo: '' }
+  { path: '**', redirectTo: '' },
 ];

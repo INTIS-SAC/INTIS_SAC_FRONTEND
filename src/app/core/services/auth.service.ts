@@ -2,7 +2,7 @@
 import { Injectable, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
-import { environment } from '../../../environments/environment'; // ✅ ruta corregida
+import { environment } from '../../../environments/environment';
 import { UserRole } from '../models/user.model';
 
 interface BackendUser {
@@ -16,6 +16,7 @@ interface BackendUser {
 
 interface LoginResponse {
   access_token: string;
+  token_type?: string;
   user: BackendUser;
 }
 
@@ -39,6 +40,7 @@ export class AuthService {
   }
 
   login(email: string, password: string): Observable<LoginResponse> {
+    // ✅ FIX: sin retry(), sin reintentos automáticos
     return this.http
       .post<LoginResponse>(`${environment.apiUrl}/auth/login`, { email, password })
       .pipe(

@@ -19,6 +19,8 @@ export class LoginComponent {
   error = signal(false);
 
   onSubmit() {
+    if (this.loading()) return;
+
     if (!this.email.includes('@') || this.pass.length < 6) {
       this.error.set(true);
       return;
@@ -30,8 +32,9 @@ export class LoginComponent {
     this.auth.login(this.email, this.pass).subscribe({
       next: () => {
         this.loading.set(false);
-        // Administrador → /users ; Técnico/Auditor/Solicitante → /resources
-        const home = this.auth.role() === 'Administrador' ? '/users' : '/resources';
+        const role = this.auth.role();
+        // ✅ FIX: todos los no-Administradores van a /resources
+        const home = role === 'Administrador' ? '/users' : '/resources';
         this.router.navigate([home]);
       },
       error: (err) => {
